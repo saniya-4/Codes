@@ -1,0 +1,74 @@
+import java.util.*;
+class Node{
+    int data;
+    Node left;
+    Node right;
+    Node(int data)
+    {
+        this.data=data;
+        this.left=null;
+        this.right=null;
+    }
+}
+public class levelOrder {
+    public static Node buildTree(int []arr,int index)
+    {
+        if(index>=arr.length)
+        {
+            return null;
+        }
+        Node root=new Node(arr[index]);
+        root.left=buildTree(arr,2*index+1);
+        root.right=buildTree(arr,2*index+2);
+        return root;
+
+    }
+    public static void level(Node root,List<List<Integer>>ans)
+    {
+        if(root==null)
+        {
+            return;
+        }
+        Queue<Node>q=new LinkedList<>();
+        q.add(root);
+        while(!q.isEmpty())
+        {
+            int size=q.size();
+            List<Integer>a=new ArrayList<>();
+            for(int i=0;i<size;i++){
+                Node temp=q.poll();
+                a.add(temp.data);
+                if(temp.left!=null)
+                {
+                    q.add(temp.left);
+                }
+                if(temp.right!=null){
+                    q.add(temp.right);
+                }
+            }
+            ans.add(new ArrayList<>(a));
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int []arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        Node root=buildTree(arr,0);
+        List<List<Integer>>ans=new ArrayList<>();
+        level(root,ans);
+        for(List<Integer>a:ans)
+        {
+            for(int i=0;i<a.size();i++)
+            {
+                System.out.print(a.get(i)+" ");
+            }
+            System.out.println();
+        }
+
+
+    }
+}
